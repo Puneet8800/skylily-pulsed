@@ -1,0 +1,39 @@
+# Pulsed Configuration
+# Copy to ~/.config/pulsed/config.toml
+
+# API server port
+api_port = 9876
+
+# Metrics poll interval in seconds
+poll_interval_secs = 5
+
+# Docker socket path
+docker_socket = "/var/run/docker.sock"
+
+# CORS allowed origins (for dashboard)
+cors_origins = [
+    "http://localhost:3000",
+    "http://localhost:4500",
+    "https://skydash.local"
+]
+
+# Service health checks
+[[services]]
+name = "presenton"
+url = "http://localhost:5050"
+interval_secs = 30
+
+[[services]]
+name = "dashy"
+url = "http://localhost:4000"
+interval_secs = 30
+
+[[services]]
+name = "uptime-kuma"
+url = "http://localhost:19999"
+interval_secs = 30
+
+[[services]]
+name = "glance"
+url = "http://localhost:6060"
+interval_secs = 30
